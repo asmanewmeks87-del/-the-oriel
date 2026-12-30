@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Oriel School</title>
+<link rel="stylesheet" href="index.css"> 
+</head>
+<body>
+
+<div id="magicIntro" aria-label="The Oriel School welcome">
+ <div class="magic-stars" id="magicStars"></div>
+ <div class="magic-portal"></div>
+ <button class="magic-skip" onclick="enterDashboard(true)">Skip intro ↗</button>
+ <div class="magic-content">
+  <div class="magic-logo-wrap"><img id="magicLogo" alt="The Oriel School emblem"></div>
+  <div class="magic-kicker">A new dimension in school management</div>
+  <div class="magic-title"><span>THE ORIEL SCHOOL</span></div>
+  <div class="magic-sub">ONE PRINCIPAL · THREE SCHOOLS · ONE VISION</div>
+  <div class="magic-line"><span></span></div>
+  <div class="magic-status" id="magicStatus">Opening the Oriel experience...</div>
+  <button class="magic-enter" onclick="enterDashboard()">✦ ENTER THE SCHOOL UNIVERSE ✦</button>
+ </div>
+ <div class="magic-footer">CENTRAL PRINCIPAL COMMAND · EST. FOR EXCELLENCE</div>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+ <div class="brand">
+  <img id="brandLogo" alt="The Oriel School logo">
+  <div><strong>THE ORIEL SCHOOL</strong><small>Central Management</small></div>
+ </div>
+ <div class="navlabel">PRINCIPAL WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Overview</button>
+  <button data-page="schools"><span class="ico">⌂</span> Schools</button>
+  <button data-page="syllabus"><span class="ico">▤</span> Syllabus Tracker</button>
+  <button data-page="staff"><span class="ico">♙</span> Teachers & Staff</button>
+  <button data-page="attendance"><span class="ico">◷</span> Attendance</button>
+  <button data-page="tasks"><span class="ico">✓</span> Management Tasks</button>
+  <button data-page="reports"><span class="ico">▥</span> Reports</button>
+  <button data-page="settings"><span class="ico">⚙</span> Settings</button>
+ </nav>
+ <div class="sidefoot">
+  <b>Principal access</b><br>
+  One central account can review all three school records. Data is saved in this browser.
+ </div>
+</aside>
+
+<main class="main">
+
+ <header class="top">
+  <div>
+   <div class="eyebrow">THE ORIEL SCHOOL · GROUP OFFICE</div>
+   <h1 id="pageTitle">Principal Overview</h1>
+  </div>
+  <div class="topright"> 
+   <div class="principal">
+    <div class="avatar">P</div>
+    <div><b>Principal</b><small>Central administrator</small></div>
+   </div>
+  </div>
+ </header>
+
+ <section class="section show" id="dashboard">
+
+  <div class="hero">
+   <div>
+    <div class="hero3d" aria-hidden="true">
+     <i class="orb"></i>
+     <i class="orb"></i>
+     <i class="orb"></i>
+     <i class="core"></i>
+    </div>
+    <div class="tag">✦ CENTRAL PRINCIPAL CONTROL</div>
+    <h2>One vision. Three schools. Complete oversight.</h2>
+    <p>Monitor academic progress, staff, attendance and daily management in one place.</p>
+   </div>
+   <img id="heroLogo" alt="The Oriel School logo">
+  </div>
+
+  <!-- THREE SCHOOL IMAGE CARDS -->
+  <div class="campus-name-strip">
+
+   <div class="campus-name-card" style="display:block;overflow:hidden;padding:10px;">
+    <img
+     src="updated.jpeg"
+     alt="Girls Campus"
+     style="display:block;width:100%;height:155px;object-fit:cover;border-radius:12px;">
+    <strong style="display:block;text-align:center;padding:12px 0 5px;">
+     Girls Campus
+    </strong>
+   </div>
+
+   <div class="campus-name-card" style="display:block;overflow:hidden;padding:10px;">
+    <img
+     src="updated.jpeg"
+     alt="Boys Campus"
+     style="display:block;width:100%;height:155px;object-fit:cover;border-radius:12px;">
+    <strong style="display:block;text-align:center;padding:12px 0 5px;">
+     Boys Campus
+    </strong>
+   </div>
+
+   <div class="campus-name-card" style="display:block;overflow:hidden;padding:10px;">
+    <img
+     src="updated.jpeg"
+     alt="Kot Campus"
+     style="display:block;width:100%;height:155px;object-fit:cover;border-radius:12px;">
+    <strong style="display:block;text-align:center;padding:12px 0 5px;">
+     Kot Campus
+    </strong>
+   </div>
+
+  </div>
+  <!-- END THREE SCHOOL IMAGE CARDS -->
+
+  <div class="stats">
+   <div class="stat" style="--tint:#e6f2ff">
+    <div class="label">Schools monitored</div>
+    <div class="num" id="statSchools">3</div>
+    <div class="hint">Under central principal control</div>
+   </div>
+   <div class="stat" style="--tint:#e8f8f0">
+    <div class="label">Syllabus completed</div>
+    <div class="num" id="statProgress">0%</div>
+    <div class="hint">Across all recorded chapters</div>
+   </div>
+   <div class="stat" style="--tint:#fff4e5">
+    <div class="label">Staff records</div>
+    <div class="num" id="statStaff">0</div>
+    <div class="hint">Teachers and school staff</div>
+   </div>
+   <div class="stat" style="--tint:#f1edff">
+    <div class="label">Open tasks</div>
+    <div class="num" id="statTasks">0</div>
+    <div class="hint">Management follow-ups</div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>Three-school performance</h3>
+     <div class="sub">Academic progress by school</div>
+    </div>
+    <button class="btn secondary" onclick="showPage('schools')">Manage schools →</button>
+   </div>
+   <div class="schoolcards" id="schoolCards"></div>
+  </div>
+
+  <div class="grid2">
+   <div class="panel">
+    <div class="panelhead">
+     <div>
+      <h3>Academic progress snapshot</h3>
+      <div class="sub">Completed chapters by school</div>
+     </div>
+    </div>
+    <div class="barlist" id="progressBars"></div>
+   </div>
+
+   <div class="panel">
+    <div class="panelhead">
+     <div>
+      <h3>Principal's action list</h3>
+      <div class="sub">Items requiring attention</div>
+     </div>
+     <button class="btn secondary" onclick="showPage('tasks')">View all</button>
+    </div>
+    <div id="actionList"></div>
+   </div>
+  </div>
+
+ </section>
+
+ <section class="section" id="schools">
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>School directory</h3>
+     <div class="sub">Edit the three school names and review their records</div>
+    </div>
+    <button class="btn" onclick="editSchool()">＋ Edit school names</button>
+   </div>
+   <div class="schoolcards" id="schoolDirectory"></div>
+  </div>
+ </section>
+
+ <section class="section" id="syllabus">
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>Chapter-by-chapter syllabus</h3>
+     <div class="sub">Record progress for each school, class and subject</div>
+    </div>
+    <button class="btn" onclick="openSyllabusModal()">＋ Add chapter</button>
+   </div>
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr>
+       <th>School</th><th>Class</th><th>Subject</th>
+       <th>Chapter / Topic</th><th>Status</th><th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="syllabusTable"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="staff">
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>Teachers & staff directory</h3>
+     <div class="sub">Central principal can review staff across all schools</div>
+    </div>
+    <button class="btn" onclick="openStaffModal()">＋ Add staff</button>
+   </div>
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Name</th><th>Role</th><th>School</th><th>Contact</th><th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="staffTable"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="attendance">
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>Attendance register</h3>
+     <div class="sub">Record daily staff or student attendance</div>
+    </div>
+    <button class="btn" onclick="openAttendanceModal()">＋ Mark attendance</button>
+   </div>
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Date</th><th>School</th><th>Person / Group</th>
+       <th>Type</th><th>Status</th>
+      </tr>
+     </thead>
+     <tbody id="attendanceTable"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="tasks">
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>Management task control</h3>
+     <div class="sub">Assign, track and close school management tasks</div>
+    </div>
+    <button class="btn" onclick="openTaskModal()">＋ Add task</button>
+   </div>
+   <div class="tablewrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Task</th><th>School</th><th>Assigned to</th>
+       <th>Due date</th><th>Status</th><th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="tasksTable"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="reports">
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>Principal's management report</h3>
+     <div class="sub">Live summary of currently recorded information</div>
+    </div>
+    <button class="btn" onclick="exportCSV()">↓ Export CSV</button>
+   </div>
+   <div id="reportContent"></div>
+   <p class="footnote">
+    Reports reflect the information entered into this browser. Export regularly to keep an external backup.
+   </p>
+  </div>
+ </section>
+
+ <section class="section" id="settings">
+  <div class="panel">
+   <div class="panelhead">
+    <div>
+     <h3>School group settings</h3>
+     <div class="sub">Customize the group identity and school names</div>
+    </div>
+   </div>
+   <div class="formgrid">
+    <div class="field">
+     <label>Group / organization name</label>
+     <input id="groupName" value="The Oriel School">
+    </div>
+    <div class="field">
+     <label>Principal display name</label>
+     <input id="principalName" value="Principal">
+    </div>
+   </div>
+   <div style="margin-top:15px" class="actions">
+    <button class="btn" onclick="saveSettings()">Save settings</button>
+    <button class="btn ghost" onclick="exportJSON()">Download data backup</button>
+    <button class="btn danger" onclick="resetData()">Reset all local data</button>
+   </div>
+   <p class="footnote">
+    This starter project stores information locally in this browser (localStorage). It does not yet provide multi-device cloud sync or a secure online login.
+   </p>
+  </div>
+ </section>
+
+ <p class="footnote">
+  THE ORIEL SCHOOL · 3D Motion Central Principal Management · Demo project — enter your real school records to begin.
+ </p>
+
+</main>
+</div>
+
+<div class="modalback" id="modalback">
+ <div class="modal">
+  <div class="modalhead">
+   <h3 id="modalTitle">Add record</h3>
+   <button class="close" onclick="closeModal()">✕</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+ <script src="index.js"></script>
+
+</body>
+</html>
